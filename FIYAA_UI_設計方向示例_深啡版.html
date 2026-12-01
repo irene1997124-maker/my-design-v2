@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIYAA — UI Direction 04 (Espresso Brown / Didot / Editorial)</title>
+<style>
+  /* Butler font faces: local system install first, file fallback */
+  @font-face { font-family:'Butler'; font-weight:300; src: url('assets/fonts/Butler-Free-Lgt.ttf') format('truetype'), local('Butler'); }
+  @font-face { font-family:'Butler'; font-weight:400; src: url('assets/fonts/Butler-Free-Rmn.ttf') format('truetype'), local('Butler'); }
+  @font-face { font-family:'Butler'; font-weight:500; src: url('assets/fonts/Butler-Free-Med.ttf') format('truetype'), local('Butler'); }
+  @font-face { font-family:'Butler'; font-weight:600; src: url('assets/fonts/Butler-Free-SBd.ttf') format('truetype'), local('Butler'); }
+  @font-face { font-family:'Butler'; font-weight:700; src: url('assets/fonts/Butler-Free-Bd.ttf') format('truetype'), local('Butler'); }
+  @font-face { font-family:'Butler'; font-weight:800; src: url('assets/fonts/Butler-Free-XBd.ttf') format('truetype'), local('Butler'); }
+  @font-face { font-family:'Butler'; font-weight:900; src: url('assets/fonts/Butler-Free-Blk.ttf') format('truetype'), local('Butler'); }
+
+  :root {
+    --brown-900: #1A1008;
+    --brown-800: #2A1A10;
+    --brown-700: #3C2818;
+    --ink-inverse: #F5EFE4;
+    --text-dim: #BCA68C;
+    --line: rgba(245,239,228,0.16);
+    --gold: #C9A96E;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --didot: "Didot", "Bodoni 72", "Butler", "Didot LT STD", serif;
+    --butler: "Butler", "Didot", serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: var(--sans);
+    background: #140C06;
+    color: var(--ink-inverse);
+    line-height: 1.5;
+    padding: 48px 24px 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1080px; margin: 0 auto; }
+
+  .masthead { margin-bottom: 48px; padding: 0 36px; }
+  .masthead .kicker { font-size: 10px; letter-spacing: 4px; color: var(--text-dim); text-transform: uppercase; }
+  .masthead h1 { font-family: var(--didot); font-style: italic; font-weight: 400; font-size: 34px; letter-spacing: 0.5px; margin: 14px 0 8px; }
+  .masthead p { font-size: 12px; color: var(--text-dim); }
+
+  .panel {
+    background: var(--brown-800);
+    border: 1px solid var(--line);
+    padding: 32px 36px;
+    margin-bottom: 24px;
+  }
+  .panel h2 {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-dim); font-weight: 400; margin-bottom: 20px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .principle .n { font-family: var(--didot); font-style: italic; font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+  .principle h3 { font-family: var(--didot); font-style: italic; font-size: 16px; font-weight: 400; margin-bottom: 6px; }
+  .principle p { font-size: 11px; color: var(--text-dim); line-height: 1.7; }
+
+  .tokens { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .swatches { display: flex; gap: 14px; }
+  .swatch { flex: 1; }
+  .swatch .box { height: 60px; border: 1px solid var(--line); }
+  .swatch .label { font-size: 11px; margin-top: 8px; }
+  .swatch .hex { font-size: 10px; color: var(--text-dim); }
+  .scale-row { display: flex; align-items: baseline; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .scale-row:last-child { border-bottom: none; }
+  .scale-row .tag { font-size: 9px; color: var(--text-dim); letter-spacing: 2px; }
+  .scale-row .slogan { font-family: var(--didot); font-style: italic; font-size: 22px; font-weight: 400; }
+  .scale-row .body { font-family: var(--butler); font-size: 14px; font-weight: 300; }
+  .scale-row .link { font-size: 11px; letter-spacing: 3px; border-bottom: 1px solid var(--gold); padding-bottom: 3px; }
+  .scale-row .cap { font-size: 11px; color: var(--text-dim); }
+
+  .screens { display: flex; gap: 44px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+  .frame-wrap { text-align: center; }
+  .frame-wrap .cap { font-size: 10px; letter-spacing: 3px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 16px; }
+
+  .phone {
+    width: 390px; height: 844px;
+    border: 8px solid var(--ink-inverse);
+    border-radius: 44px;
+    background: var(--brown-800);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  }
+  .screen { padding: 14px 28px 28px; height: 100%; display: flex; flex-direction: column; }
+
+  .status { font-size: 11px; height: 26px; display: flex; align-items: center; justify-content: space-between; }
+  .status .right { font-size: 9px; color: var(--text-dim); letter-spacing: 2px; }
+
+  .banner {
+    margin: 0 -28px;
+    padding: 10px 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-size: 8px; letter-spacing: 4px; color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .topbar { display: flex; align-items: center; gap: 16px; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+  .hamburger { width: 20px; display: flex; flex-direction: column; gap: 5px; }
+  .hamburger span { height: 1.5px; background: var(--ink-inverse); display: block; }
+  .wordmark { height: 22px; width: auto; display: block; }
+  .link { font-size: 9px; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; margin-left: auto; }
+  .link.solid { color: var(--ink-inverse); }
+
+  /* Hero — editorial, left aligned, Didot italic over image */
+  .hero {
+    flex: 1;
+    position: relative;
+    margin: 0 -28px;
+    margin-top: 22px;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px;
+    background: url('assets/hero_bg_brown.jpg') center bottom / cover no-repeat;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, var(--brown-800) 0%, rgba(42,26,16,0.7) 38%, rgba(26,16,8,0.12) 100%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .slogan { font-family: var(--didot); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1.12; letter-spacing: 0.5px; }
+  .hero-sub { font-family: var(--butler); font-size: 13px; font-weight: 300; color: var(--text-dim); line-height: 1.7; margin-top: 16px; max-width: 290px; }
+  .hero-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--ink-inverse);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gold);
+    width: fit-content;
+  }
+
+  .trust { font-family: var(--didot); font-style: italic; font-size: 12px; letter-spacing: 1px; color: var(--text-dim); text-align: center; margin-top: 14px; }
+
+  /* Flow screens — editorial index style */
+  .step { font-family: var(--didot); font-style: italic; font-size: 13px; color: var(--gold); margin-top: 26px; }
+  .screen h3.title { font-family: var(--didot); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.1; margin-top: 12px; }
+  .screen .sub { font-family: var(--butler); font-size: 13px; color: var(--text-dim); margin-top: 10px; font-weight: 300; }
+
+  .search {
+    margin-top: 24px; height: 44px;
+    border: none; border-bottom: 1px solid var(--line);
+    background: transparent;
+    display: flex; align-items: center;
+    font-family: var(--butler); font-size: 14px; font-weight: 300; color: var(--text-dim);
+  }
+
+  /* Category index list */
+  .index { margin-top: 14px; }
+  .row { display: flex; align-items: baseline; gap: 20px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+  .row .num { font-family: var(--didot); font-style: italic; font-size: 12px; color: var(--gold); width: 30px; }
+  .row .name { font-family: var(--butler); font-size: 17px; font-weight: 400; letter-spacing: 0.5px; }
+  .row .name em { font-style: italic; font-weight: 300; color: var(--text-dim); font-size: 13px; margin-left: 10px; }
+
+  /* Brand index — two columns */
+  .brands { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; margin-top: 14px; }
+  .brow { display: flex; align-items: baseline; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .brow .name { font-family: var(--butler); font-size: 14px; font-weight: 400; letter-spacing: 0.5px; }
+  .brow .num { font-family: var(--didot); font-style: italic; font-size: 11px; color: var(--text-dim); }
+  .brow.selected .name { color: var(--gold); }
+  .brow.selected .num { color: var(--gold); }
+
+  .manual { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--butler); font-size: 12px; font-weight: 300; color: var(--text-dim); display: flex; justify-content: space-between; }
+  .manual .action { color: var(--ink-inverse); text-decoration: underline; }
+
+  /* Menu overlay — editorial list */
+  .menu-list { margin-top: 30px; }
+  .menu-item { display: flex; align-items: baseline; gap: 18px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+  .menu-item .num { font-family: var(--didot); font-style: italic; font-size: 12px; color: var(--gold); width: 30px; }
+  .menu-item .name { font-family: var(--didot); font-style: italic; font-size: 26px; font-weight: 400; letter-spacing: 0.5px; }
+  .menu-item.active .name { color: var(--gold); }
+
+  .spacer { flex: 1; }
+  .cta-line {
+    width: fit-content;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--ink-inverse);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gold);
+    align-self: flex-end;
+  }
+  .footnote { font-family: var(--didot); font-style: italic; font-size: 11px; color: var(--text-dim); text-align: right; margin-top: 14px; }
+
+  /* Print / PDF layout */
+  @media print {
+    body { padding: 40px 24px; zoom: 0.72; }
+    .screens { display: block; }
+    .frame-wrap { break-inside: avoid; margin-bottom: 48px; }
+    .frame-wrap .phone { margin: 0 auto; }
+    .panel { break-inside: avoid; margin-bottom: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="kicker">FIYAA / UI Direction 04 — Espresso</div>
+    <h1>Espresso Brown — Editorial Direction</h1>
+    <p>Deep espresso brown · Didot italic display (system font) · Butler Light body · Editorial index lists · Underline CTAs · Left-aligned composition</p>
+  </div>
+
+  <div class="panel">
+    <h2>Design Principles</h2>
+    <div class="principles">
+      <div class="principle">
+        <div class="n">i.</div>
+        <h3>Warm Espresso</h3>
+        <p>Deep espresso brown base + warm ivory text + champagne accent. Leather, coffee, craftsmanship.</p>
+      </div>
+      <div class="principle">
+        <div class="n">ii.</div>
+        <h3>Editorial Voice</h3>
+        <p>Didot italic display in title case — the language of fashion magazines — instead of bold caps.</p>
+      </div>
+      <div class="principle">
+        <div class="n">iii.</div>
+        <h3>Index Lists</h3>
+        <p>Categories and brands as numbered index rows separated by hairlines, not boxed cards or chips.</p>
+      </div>
+      <div class="principle">
+        <div class="n">iv.</div>
+        <h3>Underline CTAs</h3>
+        <p>Quiet gold-ruled text links instead of filled buttons. The letterform leads; colour recedes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Design Tokens</h2>
+    <div class="tokens">
+      <div>
+        <div class="swatches">
+          <div class="swatch"><div class="box" style="background:#1A1008"></div><div class="label">Brown 900 / Rules</div><div class="hex">#1A1008</div></div>
+          <div class="swatch"><div class="box" style="background:#2A1A10"></div><div class="label">Brown 800 / Base</div><div class="hex">#2A1A10</div></div>
+          <div class="swatch"><div class="box" style="background:#3C2818"></div><div class="label">Brown 700 / Card</div><div class="hex">#3C2818</div></div>
+          <div class="swatch"><div class="box" style="background:#F5EFE4"></div><div class="label">Warm Ivory</div><div class="hex">#F5EFE4</div></div>
+          <div class="swatch"><div class="box" style="background:#C9A96E"></div><div class="label">Champagne</div><div class="hex">#C9A96E</div></div>
+        </div>
+        <div class="note" style="margin-top:20px;border-left:2px solid var(--line);padding:14px 16px;font-size:11px;color:var(--text-dim);line-height:1.9;">
+          Display = Didot italic (macOS system font, title case) · Body = Butler Light · Numerals &amp; micro-labels = Didot italic or Helvetica caps · Hairline separators replace boxes · CTA = underline link with gold rule · Topbar uses the official FIYAA logo in ivory (assets/fiyaalogo_ivory.png) · Hero photography: espresso backdrop (assets/hero_bg_brown.jpg)
+        </div>
+      </div>
+      <div>
+        <div class="scale-row"><span class="tag">SLOGAN / DIDOT ITALIC / 40PX</span><span class="slogan">Certainty in every stitch.</span></div>
+        <div class="scale-row"><span class="tag">H1 / DIDOT ITALIC / 34PX</span><span class="slogan" style="font-size:26px">Select Category</span></div>
+        <div class="scale-row"><span class="tag">INDEX / BUTLER 400 / 17PX</span><span class="body">Handbags</span></div>
+        <div class="scale-row"><span class="tag">BODY / BUTLER 300 / 13PX</span><span class="body">Photo-based authentication, reviewed by experts</span></div>
+        <div class="scale-row"><span class="tag">CTA / SANS 11PX + GOLD RULE</span><span class="link">Start Authentication</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screens">
+
+    <div class="frame-wrap">
+      <div class="cap">Screen 01 — Home / Hero</div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span class="right">FIYAA</span></div>
+          <div class="banner">Expert-Verified Luxury Authentication</div>
+          <div class="topbar">
+            <div class="hamburger"><span></span><span></span><span></span></div>
+            <img class="wordmark" src="assets/fiyaalogo_ivory.png" alt="FIYAA">
+            <span class="link">Contact Us</span>
+          </div>
+
+          <div class="hero">
+            <h1 class="slogan">Certainty in<br>every stitch.</h1>
+            <p class="hero-sub">Photo-based authentication for the world's most coveted bags — reviewed by experts, sealed with a traceable certificate.</p>
+            <div class="hero-link">Start Authentication</div>
+          </div>
+
+          <div class="trust">Hermès · Chanel · Louis Vuitton · Dior · Gucci</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-wrap">
+      <div class="cap">Screen 02 — Menu Expanded</div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span class="right">FIYAA</span></div>
+          <div class="banner">Expert-Verified Luxury Authentication</div>
+          <div class="topbar">
+            <div class="hamburger"><span></span><span></span><span></span></div>
+            <img class="wordmark" src="assets/fiyaalogo_ivory.png" alt="FIYAA">
+            <span class="link solid">Close</span>
+          </div>
+
+          <div class="menu-list">
+            <div class="menu-item"><span class="num">01</span><span class="name">Authenticate</span></div>
+            <div class="menu-item"><span class="num">02</span><span class="name">My Certificates</span></div>
+            <div class="menu-item"><span class="num">03</span><span class="name">How It Works</span></div>
+            <div class="menu-item"><span class="num">04</span><span class="name">About FIYAA</span></div>
+            <div class="menu-item"><span class="num">05</span><span class="name">Contact Us</span></div>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="footnote">Expert-verified · Traceable certificates</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-wrap">
+      <div class="cap">Screen 03 — Select Category</div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span class="right">FIYAA</span></div>
+          <div class="topbar">
+            <div class="hamburger"><span></span><span></span><span></span></div>
+            <img class="wordmark" src="assets/fiyaalogo_ivory.png" alt="FIYAA">
+            <span class="link">Contact Us</span>
+          </div>
+          <div class="step">Step 01 — 03</div>
+          <h3 class="title">Select Category</h3>
+          <div class="sub">Choose the type of item you want authenticated</div>
+
+          <div class="search">Search brand or category</div>
+
+          <div class="index">
+            <div class="row"><span class="num">01</span><span class="name">Handbags<em>Luxury Bags</em></span></div>
+            <div class="row"><span class="num">02</span><span class="name">Watches<em>Timepieces</em></span></div>
+            <div class="row"><span class="num">03</span><span class="name">Sneakers<em>Footwear</em></span></div>
+            <div class="row"><span class="num">04</span><span class="name">Jewellery<em>Fine Jewellery</em></span></div>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="cta-line">Continue</div>
+          <div class="footnote">AI-prescreened · Expert verified</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-wrap">
+      <div class="cap">Screen 04 — Select Brand</div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span class="right">FIYAA</span></div>
+          <div class="topbar">
+            <div class="hamburger"><span></span><span></span><span></span></div>
+            <img class="wordmark" src="assets/fiyaalogo_ivory.png" alt="FIYAA">
+            <span class="link">Contact Us</span>
+          </div>
+          <div class="step">Step 02 — 03</div>
+          <h3 class="title">Select Brand</h3>
+          <div class="sub">Search or pick from the most authenticated houses</div>
+
+          <div class="search">Search brand</div>
+
+          <div class="brands">
+            <div class="brow selected"><span class="name">Hermès</span><span class="num">01</span></div>
+            <div class="brow"><span class="name">Chanel</span><span class="num">02</span></div>
+            <div class="brow"><span class="name">Louis Vuitton</span><span class="num">03</span></div>
+            <div class="brow"><span class="name">Dior</span><span class="num">04</span></div>
+            <div class="brow"><span class="name">Gucci</span><span class="num">05</span></div>
+            <div class="brow"><span class="name">Prada</span><span class="num">06</span></div>
+            <div class="brow"><span class="name">Burberry</span><span class="num">07</span></div>
+            <div class="brow"><span class="name">Bottega Veneta</span><span class="num">08</span></div>
+            <div class="brow"><span class="name">Givenchy</span><span class="num">09</span></div>
+            <div class="brow"><span class="name">Chloé</span><span class="num">10</span></div>
+          </div>
+
+          <div class="manual"><span>Can't find your brand?</span><span class="action">Enter manually</span></div>
+
+          <div class="spacer"></div>
+          <div class="cta-line">Continue</div>
+          <div class="footnote">1 brand selected</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
